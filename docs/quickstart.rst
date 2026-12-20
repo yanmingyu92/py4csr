@@ -18,6 +18,39 @@ For PDF output support, install with the pdf extra:
 
    pip install py4csr[pdf]
 
+Summarize a DataFrame with ``tbl_summary()``
+--------------------------------------------
+
+Start with this synthetic, ADaM-like DataFrame: one row per subject, a
+treatment-group column, a numeric age, and a categorical sex. You do not
+need input data files or an RTF or PDF output backend.
+
+.. code-block:: python
+
+   import pandas as pd
+
+   from py4csr import tbl_summary
+
+   adsl = pd.DataFrame(
+       {
+           "USUBJID": ["S01", "S02", "S03", "S04"],
+           "TRT01P": ["Control", "Control", "Treatment", "Treatment"],
+           "AGE": [50, 60, 55, 65],
+           "SEX": ["F", "M", "F", "M"],
+       }
+   )
+   summary = tbl_summary(data=adsl, by="TRT01P", include=["AGE", "SEX"])
+
+   print(summary.ard.head().to_string(index=False))
+   print(summary.to_table().to_string(index=False))
+
+The first print shows the head of the long-format Analysis Results Dataset
+(ARD). Each row describes a statistic or category for a variable and group.
+``by`` chooses the grouping column, and ``include`` chooses the variables.
+The second print shows the corresponding display table, with the treatment
+groups across columns. Use the ARD when you need the underlying values and
+the display table when you want to read the summary.
+
 Your First Report
 -----------------
 

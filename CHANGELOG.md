@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   clear `ValueError` instead of returning empty results.
 
 ### Added
+- A synthetic `tbl_summary()` quickstart showing ARD and display output.
 - `ClinicalStatisticalEngine.perform_wilcoxon`, `perform_kruskal`, `perform_ttest`,
   and `perform_continuous_test` / `perform_categorical_test` dispatchers with
   explicit, documented test selection (`test="auto"` follows gtsummary behavior).
