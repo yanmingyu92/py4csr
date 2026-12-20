@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   clear `ValueError` instead of returning empty results.
 
 ### Added
+- Synthetic tests for all-missing, single-level, and empty-strata shift tables.
 - `ClinicalStatisticalEngine.perform_wilcoxon`, `perform_kruskal`, `perform_ttest`,
   and `perform_continuous_test` / `perform_categorical_test` dispatchers with
   explicit, documented test selection (`test="auto"` follows gtsummary behavior).
