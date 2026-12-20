@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   clear `ValueError` instead of returning empty results.
 
 ### Added
+- Seeded synthetic ADSL and ADAE generators in `py4csr.data.synthetic` for
+  examples and tests without external datasets.
 - `ClinicalStatisticalEngine.perform_wilcoxon`, `perform_kruskal`, `perform_ttest`,
   and `perform_continuous_test` / `perform_categorical_test` dispatchers with
   explicit, documented test selection (`test="auto"` follows gtsummary behavior).
